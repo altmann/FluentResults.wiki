@@ -35,6 +35,15 @@ var actualResult = Result.Ok(1);
 actualResult.Should().HaveValue(1);
 ```
 
+### Result should have a specific reason
+
+```csharp
+var actualResult = Result.Ok(1);
+actualResult.Should().HaveReason("Error 1");
+actualResult.Should().HaveReason<CustomError>("Error 2");
+actualResult.Should().HaveReason(new { ... });
+```
+
 ### Result should satisfy conditions (Experimantal)
 
 ```csharp
