@@ -44,7 +44,7 @@ actualResult.Should().HaveReason<CustomError>("Error 2");
 actualResult.Should().HaveReason(new { ... });
 ```
 
-If you don't set an ```ErrorMessageComparison``` via parameter then the default comparison is used. The default comparison ist set via ```FluentResultAssertionsConfig.ErrorMessageComparison``` which is by default ```ErrorMessageComparisonLogics.Equal```. The comparison ```ErrorMessageComparisonLogics.ActualContainsExpected``` which is the default comparison logic for ```FluentResults.Extensions.FluentAssertions``` < v2.0 is also available and can be set globally or via parameter. If you need some another custom comparison logic feel free to set your own. The comparison is only a Func<string, string, bool> with the parameters actual error message and expected error message. 
+If you don't set an ```ErrorMessageComparison``` via parameter then the default comparison is used. The default comparison is set globally via ```FluentResultAssertionsConfig.ErrorMessageComparison``` which is by default ```ErrorMessageComparisonLogics.Equal```. The comparison ```ErrorMessageComparisonLogics.ActualContainsExpected``` which is the default comparison logic for ```FluentResults.Extensions.FluentAssertions``` < v2.0 is also available and can be set globally or via parameter. If you need some another custom comparison logic feel free to set your own. The comparison is only a Func<string, string, bool> with the parameters actual error message and expected error message. 
 
 ```csharp
 var actualResult = Result.Ok(1);
