@@ -47,10 +47,29 @@ actualResult.Should().HaveReason(new { ... });
 If you don't set an ```ErrorMessageComparison``` via parameter then the default comparison is used. The default comparison is set globally via ```FluentResultAssertionsConfig.ErrorMessageComparison``` which is by default ```ErrorMessageComparisonLogics.Equal```. The comparison ```ErrorMessageComparisonLogics.ActualContainsExpected``` which is the default comparison logic for ```FluentResults.Extensions.FluentAssertions``` < v2.0 is also available and can be set globally or via parameter. If you need some another custom comparison logic feel free to set your own. The comparison is only a Func<string, string, bool> with the parameters actual error message and expected error message. 
 
 ```csharp
-var actualResult = Result.Ok(1);
+var actualResult = Result.Ok();
 actualResult.Should().HaveReason("Error 1", ErrorMessageComparisonLogics.ActualContainsExpected);
 ```
-### Result should satisfy conditions (Experimantal)
+
+### Reason should have specific metadata
+
+With the ```That``` property you switch to the reason context to assert the reason. 
+
+```csharp
+var actualResult = Result.Fail(new CustomError().WithMetadata("ErrorCode", "123"));
+actualResult.Should().HaveReason("Error 1")
+                     .That.HaveMetadata("ErrorCode", "123");
+```
+
+### Reason should satisfy conditions
+
+```csharp
+var actualResult = Result.Fail(new CustomError() { ErrorCode = "123" });
+actualResult.Should().HaveReason("Error 1")
+                     .That.Satisfy<CustomError>(r => r.ErrorCode.Should().Be("123"));
+```
+
+### Result should satisfy conditions
 
 ```csharp
 var actualResult = Result.Ok(1);
