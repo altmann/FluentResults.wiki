@@ -4,13 +4,13 @@
 
 A package to transform FluentResults result objects to http responses using ASP.NET Core. (extensibility)
 
-## Guide to design your http API
+## Guide to use this package
+
+### Install package
 
 ### Define your http responses
 
-In the first step you have to think which information should be returned from the controller actions.  define your http responses in various cases. You know that your controller logic return ```Result``` or ```Result<T>``` objects. Depend on the success or failure of the result objects different http response structures makes sense. 
-
-Here is a list of various cases
+In the second step you have to think which information should be returned in which structure from the controller actions. Therefore you have to define your http responses in different cases. 
 
 #### Successfull http response without value (```Result```)
 
