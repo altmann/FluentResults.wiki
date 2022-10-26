@@ -26,7 +26,7 @@ Install-Package FluentResults.Extensions.AspNetCore
 ### Add transformation logic to controller
 
 In general you start with such a controller action. Domain logic is executed and you get back a result object which indicate if the domain logic is executed successfully or not. If not then the result objects contain error messages.
-If it is a successfull result object then the persondetails and new guid should be returned. It it is a failed result object then the error messages should be returned.
+If it is a successfull result object then the controller action should return a PersonDto object. If it is a failed result object then the error messages of the result should be returned.
 
 ```csharp
 [HttpPost]
@@ -39,9 +39,23 @@ public async Task<ActionResult<PersonDto>> CreatePerson(CreatePersonCommand requ
 ```
 
 This challenge can be easily solved now. 
+- First map with the method ```ToResultX(...)``` the object of type ```Person``` to an object of type ```PersonDto```. 
+- Second call the method ```ToActionResult()``` to transform the result object of type ```Result<PersonDto>``` to your action result. 
 
-
-
+```csharp
+[HttpPost]
+public async Task<ActionResult<PersonDto>> CreatePerson(CreatePersonCommand request)
+{
+    return await Domain.CreatePerson(request)
+                       .ToResultX(person => new PersonDto
+                                  {
+                                       Id = person.Id,
+                                       Vorname = person.Vorname,
+                                       Nachname = person.Nachname
+                                  })
+                       .ToActionResult();
+}
+```
 
 ------------------------------------
 
