@@ -81,9 +81,15 @@ Currently are three extension points implemented.
 
 The default implemented behaviour can be found here <todo>. 
 
+If you want to change one of the default behaviour then inherit from the class ```DefaultAspNetCoreResultProfile``` and overwrite one of the methods. You can change the transformation logic and also the structure/dto and status code of the http response. A good example you can find here. <todo>
+
 ### Setting custom behaviour on global level
 
+If you already defined your custom behaviour via a new child class of  ```DefaultAspNetCoreResultProfile``` you can register this class in the Program.cs or Startup.cs file via the following code. Then your custom behaviour is everywhere used automatically. 
 
+```csharp
+AspNetCoreResult.Setup(config => config.DefaultProfile = new CustomAspNetCoreResultEndpointProfile());
+```
 
 ### Setting custom behaviour on endpoint level
 
