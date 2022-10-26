@@ -13,6 +13,37 @@ Within your application you use ```Result``` and ```Result<T>``` objects and ```
 
 This problem is solved by the new package FluentResults.Extensions.AspNetCore which provides a great ASP.NET Core integration with fluent syntax and many extension points to customize the behaviour. 
 
+## Step-by-Step Guide
+
+### Install the package ```FluentResults.Extensions.AspNetCore```
+
+Install the package via NugGet in your ASP.NET Core project. You don't need this package in your domain projects - in domain projects you only need the FluentResults package. 
+
+```
+Install-Package FluentResults.Extensions.AspNetCore
+```
+
+### Add transformation logic to controller
+
+In general you start with such a controller action. Domain logic is executed and you get back a result object which indicate if the domain logic is executed successfully or not. If not then the result objects contain error messages.
+If it is a successfull result object then the persondetails and new guid should be returned. It it is a failed result object then the error messages should be returned.
+
+```csharp
+[HttpPost]
+public async Task<ActionResult<PersonDto>> CreatePerson(CreatePersonCommand request)
+{
+    Result<Person> result = await Domain.CreatePerson(request);
+
+    return ????;
+}
+```
+
+This challenge can be easily solved now. 
+
+
+
+
+------------------------------------
 
 ## Guide to use this package
 
