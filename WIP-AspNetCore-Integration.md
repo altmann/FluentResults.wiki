@@ -13,6 +13,16 @@ Within your application you use ```Result``` and ```Result<T>``` objects and ```
 
 This problem is solved by the new package FluentResults.Extensions.AspNetCore which provides a great ASP.NET Core integration with fluent syntax and many extension points to customize the behaviour. 
 
+**Key Features**
+
+⭐ **A good starting point with the default implemented behaviour**
+
+⭐ **Customizing - define your own http response dtos**
+
+⭐ **Customizing - define your own transformation logic from result objects to http responses (status code, ...)**
+
+⭐ **Your project dependencies keep clean - only the FluentResults.Extensions.AspNetCore package has a dependency to ASP.NET Core packages**
+
 ## Step-by-Step Guide
 
 ### Install the package ```FluentResults.Extensions.AspNetCore```
@@ -57,37 +67,12 @@ public async Task<ActionResult<PersonDto>> CreatePerson(CreatePersonCommand requ
 }
 ```
 
-------------------------------------
+If you want to use the default behaviour then your are finished now - congratulation!
 
-## Guide to use this package
-
-### Install package
-
-### Define your http responses
-
-In the second step you have to think which information should be returned in which structure from the controller actions. Therefore you have to define your http responses in different cases. 
-
-#### Successfull http response without value (```Result```)
-
-The controller action is executed successfully. 
-The default behavior is to return 
-```csharp
-public class OkResponse
-{
-    public IEnumerable<ISuccessDto> Successes { get; set; }
-}
-
-public interface ISuccessDto
-{
-    string Message { get; set; }
-}
-```
-
-- Failed ```Result```
+### Setting custom behaviour on global level
 
 
-- Successfull ```Result<T>```
 
-- Failed ```Result<T>```
+### Setting custom behaviour on endpoint level
 
 
