@@ -1,6 +1,6 @@
 
 
-# FluentResults.Extensions.AspNetCore (WORK IN PROGRESS - Preview)
+# Usecase - Returning result objects from ASP.NET Core Controller (WORK IN PROGRESS - Preview)
 
 A package to transform FluentResults result objects to http responses using ASP.NET Core. (extensibility)
 
