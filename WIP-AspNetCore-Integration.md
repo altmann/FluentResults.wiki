@@ -76,3 +76,4 @@ If you want to use the default behaviour then your are finished now - congratula
 ### Setting custom behaviour on endpoint level
 
 
+profiles, extension points, swagger integration ActionREslt/IActionResult / ActionResult<T>
