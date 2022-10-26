@@ -69,6 +69,16 @@ public async Task<ActionResult<PersonDto>> CreatePerson(CreatePersonCommand requ
 
 If you want to use the default behaviour then your are finished now - congratulation!
 
+### Extension Points
+
+Currently are three extension points implemented. 
+
+| Extension Point                        | Description                                                                                                                               |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| TransformFailedResultToActionResult    | This logic is called when a failed result should be transformed to an action result                                                       |
+| TransformOkNoValueResultToActionResult | This logic is called when a successful result without internal value (=\`\`\`Result\`\`\`) should be transformed to an action result      |
+| TransformOkValueResultToActionResult   | This logic is called when a successful result with an internal value (=\`\`\`\`Result<T>\`\`\`) should be transformed to an action result |
+
 ### Setting custom behaviour on global level
 
 
