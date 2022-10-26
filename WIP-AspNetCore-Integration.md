@@ -1,15 +1,18 @@
 # Returning Result Objects from ASP.NET Core Controller
 
-It is one of the most common usecases to use an ASP.NET Core API controller to provide functionality to the external world (other systems, frontend, etc). A controller action is executed and return a response. If the controller action is executed successfully then a success response (Http status code 200) with a value is returned. If the controller action is not executed successfully then a failure response is returned. The reason of a failure response can be very different 
+It is one of the most common usecases to use an ASP.NET Core API controller to provide functionality to the external world (other systems, frontend, etc). A controller action is executed and return a response. If the controller action is executed successfully then a success response (Http status code 200) with a value is returned. If the controller action is not executed successfully then a failure response is returned. The reason of a failure response can be very different.
+ 
 | Failure type                     | Returning Http status code |
 | -------------------------------- | -------------------------- |
 | failed business validation/rules | 400 - Bad Request          |
 | no entity found                  | 404 - Not Found            |
 | User is not authorized           | 401 - Unauthorized         |
+| ...                              | ...                        |
 
+Within your application you use ```Result``` and ```Result<T>``` objects and ```Error``` and ```Success``` objects provided by the FluentResult package to model error and success messages in a powerfull way. The problem is that these classes are not designed to use it as return type of controller actions because they contain many internal and duplicate information and are not optimized for serialization. 
 
+This problem is solved by the new package FluentResults.Extensions.AspNetCore which provides a great ASP.NET Core integration with fluent syntax and many extension points to customize the behaviour. 
 
-A package to transform FluentResults result objects to http responses using ASP.NET Core. (extensibility)
 
 ## Guide to use this package
 
