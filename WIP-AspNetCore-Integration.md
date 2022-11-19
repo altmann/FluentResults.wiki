@@ -49,7 +49,7 @@ public async Task<ActionResult<PersonDto>> CreatePerson(CreatePersonCommand requ
 ```
 
 This challenge can be easily solved now. 
-- First map with the method ```ToResultX(...)``` the object of type ```Person``` to an object of type ```PersonDto```. 
+- First map with the method ```Map(...)``` the object of type ```Person``` to an object of type ```PersonDto```. 
 - Second call the method ```ToActionResult()``` to transform the result object of type ```Result<PersonDto>``` to your action result. 
 
 ```csharp
@@ -57,7 +57,7 @@ This challenge can be easily solved now.
 public async Task<ActionResult<PersonDto>> CreatePerson(CreatePersonCommand request)
 {
     return await Domain.CreatePerson(request)
-                       .ToResultX(person => new PersonDto
+                       .Map(person => new PersonDto
                                   {
                                        Id = person.Id,
                                        Vorname = person.Vorname,
@@ -71,19 +71,19 @@ If you want to use the default behaviour then your are finished now - congratula
 
 ### Customizing behaviour via Extension Points
 
-Currently are three extension points implemented. 
+Currently three extension points are supported to transform ```Result``` and ```Result<T>``` objects to an Http ActionResult. 
 
 | Extension Point                        | Description                                                                                                                               |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | TransformFailedResultToActionResult    | This logic is called when a failed result should be transformed to an action result                                                       |
 | TransformOkNoValueResultToActionResult | This logic is called when a successful result without internal value (=```Result```) should be transformed to an action result      |
-| TransformOkValueResultToActionResult   | This logic is called when a successful result with an internal value (=```Result<T>```) should be transformed to an action result |
+| TransformOkValueResultToActionResult   | This logic is called when a successful result with internal value (=```Result<T>```) should be transformed to an action result |
 
 The default implemented behaviour can be found here <todo>. 
 
 If you want to change one of the default behaviour then inherit from the class ```DefaultAspNetCoreResultProfile``` and overwrite one of the methods. You can change the transformation logic and also the structure/dto and status code of the http response. A good example you can find here. <todo>
 
-### Setting custom behaviour on global level
+### Setting custom behaviour on global or local level
 
 If you already defined your custom behaviour via a new child class of  ```DefaultAspNetCoreResultProfile``` you can register this class in the Program.cs or Startup.cs file via the following code. Then your custom behaviour is everywhere used automatically. 
 
@@ -91,7 +91,5 @@ If you already defined your custom behaviour via a new child class of  ```Defaul
 AspNetCoreResult.Setup(config => config.DefaultProfile = new CustomAspNetCoreResultEndpointProfile());
 ```
 
-### Setting custom behaviour on endpoint level
+If you call ```ToActionResult()``` without a parameter then the default profile which is set on global level is used. If you have multiple profiles then you can also pass the profile via calling ```ToActionResult(new AnotherCustomAspNetCoreResultEndpointProfile())```. 
 
-
-profiles, extension points, swagger integration ActionREslt/IActionResult / ActionResult<T>
