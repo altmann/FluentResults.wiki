@@ -4,4 +4,4 @@
 
 A small package to assert FluentResult result objects with [FluentAssertions](https://fluentassertions.com/) in an elegant way. 
 
-See the [full documentation](Asserting-Result-Objects). 
+Read the [full documentation](Asserting-Result-Objects). 
