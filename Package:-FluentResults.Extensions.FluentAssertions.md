@@ -5,3 +5,5 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/altmann/FluentResults/blob/master/LICENSE)
 
 A small package to assert FluentResult result objects with [FluentAssertions](https://fluentassertions.com/) in an elegant way. 
+
+See the [full documentation](Asserting-Result-Objects). 
