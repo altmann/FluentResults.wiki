@@ -1,7 +1,7 @@
 ## [Home](https://github.com/altmann/FluentResults)
 
 ## Scenarios
-* [Asserting Result Objects](..)
+* [Asserting Result Objects](wiki/Asserting-Result-Objects)
 * [Returning Result Objects from ASP.NET Core Controller](...)
 
 ## Packages
