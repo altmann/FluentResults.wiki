@@ -2,7 +2,7 @@
 
 ## Scenarios
 * [Asserting Result Objects](wiki/Asserting-Result-Objects)
-* [Returning Result Objects from ASP.NET Core Controller](...)
+* [Returning Result Objects from ASP.NET Core Controller](wiki/Returning-Result-Objects-from-ASP.NET-Core-Controller)
 
 ## Packages
 * [FluentResults](wiki/Package:-FluentResults)
