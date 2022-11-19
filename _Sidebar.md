@@ -5,7 +5,7 @@
 * [Returning Result Objects from ASP.NET Core Controller](...)
 
 ## Packages
-* [FluentResults]()
+* [FluentResults](Package:-FluentResults)
 * [FluentResults.Extensions.FluentAssertions]()
 * [FluentResults.Extensions.AspNetCore]()
 
