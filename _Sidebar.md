@@ -6,7 +6,7 @@
 
 ## Packages
 * [FluentResults](wiki/Package:-FluentResults)
-* [FluentResults.Extensions.FluentAssertions]()
-* [FluentResults.Extensions.AspNetCore]()
+* [FluentResults.Extensions.FluentAssertions](wiki/Package:-FluentResults.Extensions.FluentAssertions)
+* [FluentResults.Extensions.AspNetCore](wiki/Package:-FluentResults.Extensions.AspNetCore)
 
 ## [Releases](https://github.com/altmann/FluentResults/releases)
