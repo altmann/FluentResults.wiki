@@ -5,8 +5,8 @@
 * [Returning Result Objects from ASP.NET Core Controller](Returning-Result-Objects-from-ASP.NET-Core-Controller)
 
 ## Packages
-* [FluentResults](/Package:-FluentResults)
-* [FluentResults.Extensions.FluentAssertions](/Package:-FluentResults.Extensions.FluentAssertions)
-* [FluentResults.Extensions.AspNetCore](/Package:-FluentResults.Extensions.AspNetCore)
+* [FluentResults](https://github.com/altmann/FluentResults/wiki/Package:-FluentResults)
+* [FluentResults.Extensions.FluentAssertions](https://github.com/altmann/FluentResults/wiki/Package:-FluentResults.Extensions.FluentAssertions)
+* [FluentResults.Extensions.AspNetCore](https://github.com/altmann/FluentResults/wiki/Package:-FluentResults.Extensions.AspNetCore)
 
 ## [Releases](https://github.com/altmann/FluentResults/releases)
