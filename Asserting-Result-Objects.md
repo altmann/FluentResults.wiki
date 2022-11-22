@@ -1,4 +1,4 @@
-With the package [FluentResults.Extensions.FluentAssertions](Package:-FluentResults.Extensions.FluentAssertions) you can assert result objects in an elegant way. 
+With the package [FluentResults.Extensions.FluentAssertions](https://github.com/altmann/FluentResults/wiki/Package:-FluentResults.Extensions.FluentAssertions) you can assert result objects in an elegant way. 
 
 ## Asserting Methods
 
