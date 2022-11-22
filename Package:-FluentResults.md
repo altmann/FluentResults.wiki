@@ -2,4 +2,4 @@
 [![Nuget](https://img.shields.io/nuget/dt/fluentresults)](https://www.nuget.org/packages/FluentResults/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/altmann/FluentResults/blob/master/LICENSE)
 
-The main package of FluentResults without any dependencies to other nuget packages. 
+This is the main package of FluentResults without any dependencies to other nuget packages. 
