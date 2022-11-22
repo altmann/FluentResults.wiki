@@ -3,3 +3,5 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/altmann/FluentResults/blob/master/LICENSE)
 
 This is the main package of FluentResults without any dependencies to other nuget packages. 
+
+Read the [full documentation](https://github.com/altmann/FluentResults)
