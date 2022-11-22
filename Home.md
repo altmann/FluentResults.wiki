@@ -1,5 +1,3 @@
-## Home
-
 [Here](https://github.com/altmann/FluentResults) you find the readme of FluentResults. 
 
 ## Scenarios
